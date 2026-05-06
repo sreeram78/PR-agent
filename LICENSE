@@ -1,0 +1,138 @@
+# Customisation Guide
+
+All configuration lives at the top of `src/index.html`. No build step, no config files.
+
+---
+
+## Currencies
+
+```javascript
+const CURRENCIES = {
+  INR: { sym:'₹', rate:1,      locale:'en-IN' },
+  USD: { sym:'$', rate:0.012,  locale:'en-US' },
+  EUR: { sym:'€', rate:0.011,  locale:'de-DE' },
+  GBP: { sym:'£', rate:0.0095, locale:'en-GB' },
+  AED: { sym:'د.إ', rate:0.044, locale:'ar-AE' },
+  SGD: { sym:'S$', rate:0.016, locale:'en-SG' },
+  // Add your currency:
+  JPY: { sym:'¥', rate:1.8,   locale:'ja-JP' },
+};
+```
+
+Add a button in the header `.cur-sw` div to expose it in the UI.
+
+---
+
+## A&P Categories
+
+```javascript
+const CATS = [
+  { id:'digital',     em:'📱', label:'Digital Media' },
+  { id:'events',      em:'🎪', label:'Events' },
+  // rename, reorder, or add:
+  { id:'loyalty',     em:'🎁', label:'Loyalty & CRM' },
+  { id:'ecommerce',   em:'🛒', label:'E-commerce' },
+];
+```
+
+Category labels must match exactly between `CATS` and `AOP.allocations` keys.
+
+---
+
+## Region Hierarchy
+
+Supports unlimited depth. Leaf nodes (no `children`) are the selectable regions.
+
+```javascript
+const RT = [
+  { id:'apac', label:'Asia Pacific', icon:'🌏', children:[
+    { id:'india',  label:'India',   icon:'🇮🇳', children:null },
+    { id:'sea',    label:'SEA',     icon:'🌴', children:[
+      { id:'sg',   label:'Singapore', icon:'🇸🇬' },
+      { id:'my',   label:'Malaysia',  icon:'🇲🇾' },
+    ]},
+  ]},
+  { id:'emea', label:'EMEA', icon:'🌍', children:[…] },
+  { id:'amer', label:'Americas', icon:'🌎', children:[…] },
+];
+```
+
+---
+
+## AOP Presets
+
+```javascript
+const PRESETS = {
+  digital: {
+    'Digital Media':28, 'Events':8, 'Print':4,
+    'OOH / Outdoor':5, 'TV / Radio':7, 'Influencer':12,
+    // … all 13 categories, must sum to 100
+  },
+  // Add your own preset:
+  q4_push: {
+    'Digital Media':35, 'Events':5, 'Sponsorship':20,
+    // …
+  },
+};
+```
+
+Add a button in the AOP modal JS `applyPreset()` call to expose it.
+
+---
+
+## AOP Quarterly Phasing
+
+Default is `[22, 28, 20, 30]` (Q1–Q4 %). Change in `buildAOP()`:
+
+```javascript
+function buildAOP(year, totalINR, ap) {
+  const qp = [22, 28, 20, 30];  // ← edit here
+  // …
+}
+```
+
+---
+
+## Approval Workflow
+
+The 3-step chain (Manager → Marketing Head → Finance) is represented as:
+
+```javascript
+pr.steps  = [1, 0, 0]   // 1=approved, 0=pending, -1=rejected
+pr.sdates = ['2026-04-10', null, null]
+```
+
+To add a 4th step, update `steps`, `sdates`, and the chain display in `chainH()`.
+
+---
+
+## Sample Data
+
+Remove the sample PRs and invoices at the top of the script section and replace with your own, or start with empty arrays:
+
+```javascript
+let PRS = [];
+let INVOICES = [];
+```
+
+---
+
+## Colour Scheme (CSS Custom Properties)
+
+```css
+:root {
+  --ink: #0E1117;        /* primary text */
+  --paper: #F5F2EB;      /* page background */
+  --p2: #EDE9E0;         /* sidebar / card background */
+  --accent: #C8402B;     /* red — warnings / CTAs */
+  --blue: #1B4F8A;
+  --green: #1A6B45;
+  --amber: #9B6B00;
+  --purple: #5B3A8A;
+  --teal: #0F6B6B;
+  --sap: #1A5E80;        /* SAP data elements */
+  --muted: #7A7468;      /* secondary text */
+}
+```
+
+Change any variable to retheme the entire app instantly.

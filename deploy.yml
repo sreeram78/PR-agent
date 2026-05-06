@@ -1,0 +1,20 @@
+## What does this PR do?
+
+<!-- Brief description of the change -->
+
+## Changes
+- [ ] Feature / enhancement
+- [ ] Bug fix
+- [ ] Documentation
+- [ ] Refactor
+
+## Testing
+- [ ] Tested in Chrome
+- [ ] Tested in Firefox
+- [ ] Tested in Safari
+- [ ] SAP upload flow works
+- [ ] Currency switching works
+- [ ] AI chatbot still initialises
+
+## Notes
+<!-- Anything reviewers should know -->
